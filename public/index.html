@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Chat - AI Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Claude Chat</h2>
+                <button id="newChatBtn" class="new-chat-btn">+ Yeni Sohbet</button>
+            </div>
+            <div class="model-selector">
+                <label for="modelSelect">Model:</label>
+                <select id="modelSelect">
+                    <option value="claude-3-5-sonnet-20241022" selected>Claude 3.5 Sonnet</option>
+                    <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+                    <option value="claude-3-opus-20240229">Claude 3 Opus</option>
+                    <option value="claude-3-sonnet-20240229">Claude 3 Sonnet (Legacy)</option>
+                    <option value="claude-3-haiku-20240307">Claude 3 Haiku (Legacy)</option>
+                </select>
+            </div>
+            <div class="chat-history" id="chatHistory">
+                <!-- Chat history will be populated here -->
+            </div>
+            <div class="sidebar-footer">
+                <div class="api-status" id="apiStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Bağlantı kontrol ediliyor...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-content">
+            <div class="chat-header">
+                <h3>AI Assistant</h3>
+                <button id="clearChatBtn" class="clear-btn">🗑️ Sohbeti Temizle</button>
+            </div>
+            
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <h2>👋 Merhaba, Ben Claude!</h2>
+                    <p>Size nasıl yardımcı olabilirim?</p>
+                    <div class="suggestions">
+                        <button class="suggestion" onclick="sendSuggestion('Python ile basit bir web scraper nasıl yazarım?')">
+                            💻 Python Web Scraper
+                        </button>
+                        <button class="suggestion" onclick="sendSuggestion('Bana JavaScript\'te async/await kullanımını açıkla')">
+                            📚 JavaScript Async/Await
+                        </button>
+                        <button class="suggestion" onclick="sendSuggestion('React ile basit bir todo uygulaması yap')">
+                            ⚛️ React Todo App
+                        </button>
+                        <button class="suggestion" onclick="sendSuggestion('SQL JOIN türlerini örneklerle açıkla')">
+                            🗄️ SQL JOIN Türleri
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        class="message-input" 
+                        placeholder="Mesajınızı yazın... (Shift+Enter yeni satır)"
+                        rows="1"
+                    ></textarea>
+                    <button id="sendBtn" class="send-btn" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-info">
+                    <span id="charCount">0</span> karakter
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
